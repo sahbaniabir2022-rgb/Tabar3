@@ -145,7 +145,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
               vertical: 6,
             ),
             child: DropdownButtonFormField<String>(
-              value: gouvernorat,
+              initialValue: gouvernorat,
               decoration: InputDecoration(
                 labelText: 'Gouvernorat',
                 prefixIcon: const Icon(
@@ -261,8 +261,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (_) =>
-                                  DetailCentreScreen(
+                              builder: (_) => DetailCentreScreen(
                                 centre: centre,
                               ),
                             ),
