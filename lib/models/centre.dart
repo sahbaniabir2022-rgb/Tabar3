@@ -11,7 +11,19 @@ class Centre {
     required this.gouvernorat,
     required this.adresse,
     required this.telephone,
-    required this.horaires,
-    required this.groupesRecherches,
+    this.horaires = 'Non renseigné',
+    this.groupesRecherches = const [],
   });
+
+  factory Centre.fromJson(Map<String, dynamic> json) {
+    return Centre(
+      nom: json['nom'] ?? 'Nom inconnu',
+      gouvernorat: json['gouvernorat'] ?? 'Non renseigné',
+      adresse: json['adresse'] ?? 'Adresse non renseignée',
+      telephone: json['telephone'] ?? 'Non renseigné',
+      horaires: json['horaires'] ?? 'Non renseigné',
+      groupesRecherches:
+          List<String>.from(json['groupesRecherches'] ?? []),
+    );
+  }
 }

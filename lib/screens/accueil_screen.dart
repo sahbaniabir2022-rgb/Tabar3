@@ -9,6 +9,7 @@ import '../widgets/eligibility_banner.dart';
 import 'detail_centre_screen.dart';
 import 'historique_screen.dart';
 import 'favoris_screen.dart';
+import 'api_screen.dart';
 
 class AccueilScreen extends StatefulWidget {
   const AccueilScreen({super.key});
@@ -74,7 +75,21 @@ class _AccueilScreenState extends State<AccueilScreen> {
         ),
 
         actions: [
-          // Bouton des favoris
+          // Bouton API
+          IconButton(
+            icon: const Icon(Icons.cloud_download),
+            tooltip: 'Données API',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const ApiScreen(),
+                ),
+              );
+            },
+          ),
+
+          // Bouton Favoris
           IconButton(
             icon: const Icon(Icons.favorite),
             tooltip: 'Mes favoris',
@@ -88,7 +103,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
             },
           ),
 
-          // Bouton historique
+          // Bouton Historique
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: 'Historique',
@@ -114,7 +129,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
             ),
           ),
 
-          // Recherche
+          // Barre de recherche
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
