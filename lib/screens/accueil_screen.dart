@@ -1,11 +1,14 @@
 
 import 'package:flutter/material.dart';
+
 import '../data/donnees_fictives.dart';
 import '../models/centre.dart';
 import '../widgets/centre_card.dart';
 import '../widgets/eligibility_banner.dart';
+
 import 'detail_centre_screen.dart';
 import 'historique_screen.dart';
+import 'favoris_screen.dart';
 
 class AccueilScreen extends StatefulWidget {
   const AccueilScreen({super.key});
@@ -55,6 +58,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
         backgroundColor: const Color(0xFFE53935),
         foregroundColor: Colors.white,
         elevation: 0,
+
         title: Row(
           children: const [
             Icon(Icons.favorite, size: 27),
@@ -68,7 +72,23 @@ class _AccueilScreenState extends State<AccueilScreen> {
             ),
           ],
         ),
+
         actions: [
+          // Bouton des favoris
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Mes favoris',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const FavorisScreen(),
+                ),
+              );
+            },
+          ),
+
+          // Bouton historique
           IconButton(
             icon: const Icon(Icons.history),
             tooltip: 'Historique',
@@ -87,7 +107,6 @@ class _AccueilScreenState extends State<AccueilScreen> {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // Bannière de sensibilisation
           const Padding(
             padding: EdgeInsets.fromLTRB(16, 16, 16, 10),
             child: EligibilityBanner(
@@ -95,7 +114,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
             ),
           ),
 
-          // Barre de recherche
+          // Recherche
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,
@@ -138,7 +157,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
             ),
           ),
 
-          // Filtre gouvernorat
+          // Filtre par gouvernorat
           Padding(
             padding: const EdgeInsets.symmetric(
               horizontal: 16,

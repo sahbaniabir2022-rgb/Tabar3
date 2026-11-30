@@ -1,6 +1,9 @@
 
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../models/centre.dart';
+import '../providers/app_state.dart';
 
 class CentreCard extends StatelessWidget {
   final Centre centre;
@@ -15,6 +18,9 @@ class CentreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const rouge = Color(0xFFE53935);
+
+    final appState = context.watch<AppState>();
+    final estFavori = appState.estFavori(centre);
 
     return Card(
       margin: const EdgeInsets.symmetric(
@@ -34,7 +40,6 @@ class CentreCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-
               // Nom et icone du centre
               Row(
                 children: [
@@ -56,8 +61,7 @@ class CentreCard extends StatelessWidget {
 
                   Expanded(
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           centre.nom,
@@ -94,6 +98,22 @@ class CentreCard extends StatelessWidget {
                           ],
                         ),
                       ],
+                    ),
+                  ),
+
+                  // Bouton favoris
+                  IconButton(
+                    tooltip: estFavori
+                        ? 'Retirer des favoris'
+                        : 'Ajouter aux favoris',
+                    onPressed: () {
+                      context.read<AppState>().toggleFavori(centre);
+                    },
+                    icon: Icon(
+                      estFavori
+                          ? Icons.favorite
+                          : Icons.favorite_border,
+                      color: estFavori ? rouge : Colors.grey,
                     ),
                   ),
 
