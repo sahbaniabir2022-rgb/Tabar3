@@ -1,0 +1,123 @@
+
+[
+  {
+    "nom": "Centre National de Transfusion Sanguine",
+    "gouvernorat": "Tunis",
+    "adresse": "Rue Djebel Lakhdar, 1006 Tunis",
+    "telephone": "71573884"
+  },
+  {
+    "nom": "CRTS Sfax",
+    "gouvernorat": "Sfax",
+    "adresse": "Angle Majida Bouila, Route El Ain, 3003 Sfax",
+    "telephone": "74245462"
+  },
+  {
+    "nom": "CRTS Sousse",
+    "gouvernorat": "Sousse",
+    "adresse": "CHU Farhat Hached, 4000 Sousse",
+    "telephone": "73214200"
+  },
+  {
+    "nom": "CRTS Jendouba",
+    "gouvernorat": "Jendouba",
+    "adresse": "Hopital Regional de Jendouba, 8100 Jendouba",
+    "telephone": "78604558"
+  },
+  {
+    "nom": "CRTS Gabes",
+    "gouvernorat": "Gabes",
+    "adresse": "Hopital Regional de Gabes, 6001 Gabes",
+    "telephone": "75292855"
+  },
+  {
+    "nom": "CRTS Gafsa",
+    "gouvernorat": "Gafsa",
+    "adresse": "Hopital Regional de Gafsa, 2100 Gafsa",
+    "telephone": "76225055"
+  },
+  {
+    "nom": "Hopital Charles Nicolle",
+    "gouvernorat": "Tunis",
+    "adresse": "CHU Charles Nicolle, 1006 Tunis",
+    "telephone": "71578357"
+  },
+  {
+    "nom": "Hopital La Rabta",
+    "gouvernorat": "Tunis",
+    "adresse": "CHU La Rabta, 1006 Tunis",
+    "telephone": "71578819"
+  },
+  {
+    "nom": "Hopital Habib Thameur",
+    "gouvernorat": "Tunis",
+    "adresse": "CHU Habib Thameur, 1069 Tunis",
+    "telephone": "71135000"
+  },
+  {
+    "nom": "Institut Med Kassab",
+    "gouvernorat": "Ariana",
+    "adresse": "Ksar Said, 2010",
+    "telephone": "71606934"
+  },
+  {
+    "nom": "Banque de Sang Zaghouan",
+    "gouvernorat": "Zaghouan",
+    "adresse": "Hopital Regional de Zaghouan",
+    "telephone": "72673515"
+  },
+  {
+    "nom": "Hopital Fattouma Bourguiba",
+    "gouvernorat": "Monastir",
+    "adresse": "CHU Fattouma Bourguiba, 5000 Monastir",
+    "telephone": "73460411"
+  },
+  {
+    "nom": "Hopital Sahloul",
+    "gouvernorat": "Sousse",
+    "adresse": "CHU Sahloul, 4000 Sousse",
+    "telephone": "73369411"
+  },
+  {
+    "nom": "Hopital Tahar Sfar",
+    "gouvernorat": "Mahdia",
+    "adresse": "CHU Tahar Sfar, 5100 Mahdia",
+    "telephone": "73671724"
+  },
+  {
+    "nom": "Hopital Regional de Beja",
+    "gouvernorat": "Beja",
+    "adresse": "9000 Beja",
+    "telephone": "78457322"
+  },
+  {
+    "nom": "Hopital Regional de Bizerte",
+    "gouvernorat": "Bizerte",
+    "adresse": "7000 Bizerte",
+    "telephone": "72431422"
+  },
+  {
+    "nom": "Hopital de Grombalia",
+    "gouvernorat": "Nabeul",
+    "adresse": "8030 Grombalia",
+    "telephone": "72255212"
+  },
+  {
+    "nom": "Hopital Regional de Kasserine",
+    "gouvernorat": "Kasserine",
+    "adresse": "1200 Kasserine",
+    "telephone": "77474910"
+  },
+  {
+    "nom": "Hopital Regional de Nabeul",
+    "gouvernorat": "Nabeul",
+    "adresse": "8000 Nabeul",
+    "telephone": "72285633"
+  },
+  {
+    "nom": "Hopital Regional de Sidi Bouzid",
+    "gouvernorat": "Sidi Bouzid",
+    "adresse": "9100 Sidi Bouzid",
+    "telephone": "76632500"
+  }
+]
