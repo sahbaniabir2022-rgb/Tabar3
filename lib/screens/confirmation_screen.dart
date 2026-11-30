@@ -1,6 +1,7 @@
+
 import 'package:flutter/material.dart';
+
 import '../models/rendez_vous.dart';
-import 'accueil_screen.dart';
 
 class ConfirmationScreen extends StatelessWidget {
   final RendezVous rendezVous;
@@ -18,8 +19,10 @@ class ConfirmationScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Confirmation'),
       ),
+
       body: Padding(
         padding: const EdgeInsets.all(20),
+
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -28,7 +31,9 @@ class ConfirmationScreen extends StatelessWidget {
               color: Colors.green,
               size: 90,
             ),
+
             const SizedBox(height: 20),
+
             const Text(
               'Rendez-vous confirmé !',
               style: TextStyle(
@@ -36,26 +41,46 @@ class ConfirmationScreen extends StatelessWidget {
                 fontWeight: FontWeight.bold,
               ),
             ),
+
             const SizedBox(height: 25),
+
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
+
                 child: Column(
                   children: [
-                    detail('Nom', rendezVous.nomComplet),
-                    detail('Groupe sanguin', rendezVous.groupeSanguin),
-                    detail('Centre', rendezVous.centre),
+                    detail(
+                      'Nom',
+                      rendezVous.nomComplet,
+                    ),
+                    detail(
+                      'Groupe sanguin',
+                      rendezVous.groupeSanguin,
+                    ),
+                    detail(
+                      'Centre',
+                      rendezVous.centre,
+                    ),
                     detail(
                       'Date',
                       '${date.day}/${date.month}/${date.year}',
                     ),
-                    detail('Créneau', rendezVous.creneau),
-                    detail('Type de don', rendezVous.typeDon),
+                    detail(
+                      'Créneau',
+                      rendezVous.creneau,
+                    ),
+                    detail(
+                      'Type de don',
+                      rendezVous.typeDon,
+                    ),
                   ],
                 ),
               ),
             ),
+
             const SizedBox(height: 25),
+
             SizedBox(
               width: double.infinity,
               child: ElevatedButton(
@@ -64,16 +89,17 @@ class ConfirmationScreen extends StatelessWidget {
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.all(15),
                 ),
+
                 onPressed: () {
-                  Navigator.pushAndRemoveUntil(
+                  Navigator.pop(
                     context,
-                    MaterialPageRoute(
-                      builder: (_) => const AccueilScreen(),
-                    ),
-                    (route) => false,
+                    rendezVous,
                   );
                 },
-                child: const Text('Retour à l’accueil'),
+
+                child: const Text(
+                  'Confirmer et retourner',
+                ),
               ),
             ),
           ],
@@ -84,17 +110,25 @@ class ConfirmationScreen extends StatelessWidget {
 
   Widget detail(String titre, String valeur) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
+      padding: const EdgeInsets.symmetric(
+        vertical: 8,
+      ),
+
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Expanded(
             child: Text(
               titre,
-              style: const TextStyle(fontWeight: FontWeight.bold),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
             ),
           ),
-          Expanded(child: Text(valeur)),
+
+          Expanded(
+            child: Text(valeur),
+          ),
         ],
       ),
     );

@@ -1,6 +1,10 @@
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
 import '../models/centre.dart';
 import '../models/rendez_vous.dart';
+import '../providers/app_state.dart';
 import 'confirmation_screen.dart';
 
 class RendezVousScreen extends StatefulWidget {
@@ -12,7 +16,8 @@ class RendezVousScreen extends StatefulWidget {
   });
 
   @override
-  State<RendezVousScreen> createState() => _RendezVousScreenState();
+  State<RendezVousScreen> createState() =>
+      _RendezVousScreenState();
 }
 
 class _RendezVousScreenState extends State<RendezVousScreen> {
@@ -22,19 +27,33 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
   String groupeSanguin = 'A+';
   String creneau = 'Matin';
   String typeDon = 'Sang total';
+
   DateTime? dateChoisie;
   bool conditionsAcceptees = false;
 
   final groupes = [
-    'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'
+    'A+',
+    'A-',
+    'B+',
+    'B-',
+    'AB+',
+    'AB-',
+    'O+',
+    'O-',
   ];
 
   Future<void> choisirDate() async {
     final date = await showDatePicker(
       context: context,
-      initialDate: DateTime.now().add(const Duration(days: 1)),
-      firstDate: DateTime.now().add(const Duration(days: 1)),
-      lastDate: DateTime.now().add(const Duration(days: 365)),
+      initialDate: DateTime.now().add(
+        const Duration(days: 1),
+      ),
+      firstDate: DateTime.now().add(
+        const Duration(days: 1),
+      ),
+      lastDate: DateTime.now().add(
+        const Duration(days: 365),
+      ),
     );
 
     if (date != null) {
@@ -44,7 +63,7 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
     }
   }
 
-  void confirmerRendezVous() {
+  Future<void> confirmerRendezVous() async {
     if (!_formKey.currentState!.validate()) {
       return;
     }
@@ -76,14 +95,36 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
       typeDon: typeDon,
     );
 
-    Navigator.pushReplacement(
+    final resultat = await Navigator.push<RendezVous>(
       context,
       MaterialPageRoute(
-        builder: (_) => ConfirmationScreen(
-          rendezVous: rendezVous,
-        ),
+        builder: (context) {
+          return ConfirmationScreen(
+            rendezVous: rendezVous,
+          );
+        },
       ),
     );
+
+    if (!mounted) return;
+
+    if (resultat != null) {
+      await context
+          .read<AppState>()
+          .ajouterRendezVous(resultat);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Rendez-vous enregistré avec succès !',
+          ),
+        ),
+      );
+
+      Navigator.pop(context, resultat);
+    }
   }
 
   @override
@@ -110,7 +151,9 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                 fontSize: 17,
               ),
             ),
+
             const SizedBox(height: 20),
+
             TextFormField(
               controller: nomController,
               decoration: const InputDecoration(
@@ -119,34 +162,42 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                 border: OutlineInputBorder(),
               ),
               validator: (value) {
-                if (value == null || value.trim().length < 3) {
+                if (value == null ||
+                    value.trim().length < 3) {
                   return 'Entrez un nom d’au moins 3 caractères';
                 }
+
                 return null;
               },
             ),
+
             const SizedBox(height: 15),
+
             DropdownButtonFormField<String>(
-              value: groupeSanguin,
+              initialValue: groupeSanguin,
               decoration: const InputDecoration(
                 labelText: 'Groupe sanguin',
                 border: OutlineInputBorder(),
               ),
               items: groupes.map((groupe) {
-                return DropdownMenuItem(
+                return DropdownMenuItem<String>(
                   value: groupe,
                   child: Text(groupe),
                 );
               }).toList(),
               onChanged: (value) {
-                setState(() {
-                  groupeSanguin = value!;
-                });
+                if (value != null) {
+                  setState(() {
+                    groupeSanguin = value;
+                  });
+                }
               },
             ),
+
             const SizedBox(height: 15),
+
             DropdownButtonFormField<String>(
-              value: typeDon,
+              initialValue: typeDon,
               decoration: const InputDecoration(
                 labelText: 'Type de don',
                 border: OutlineInputBorder(),
@@ -166,12 +217,16 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                 ),
               ],
               onChanged: (value) {
-                setState(() {
-                  typeDon = value!;
-                });
+                if (value != null) {
+                  setState(() {
+                    typeDon = value;
+                  });
+                }
               },
             ),
+
             const SizedBox(height: 15),
+
             OutlinedButton.icon(
               onPressed: choisirDate,
               icon: const Icon(Icons.calendar_month),
@@ -181,9 +236,11 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                     : '${dateChoisie!.day}/${dateChoisie!.month}/${dateChoisie!.year}',
               ),
             ),
+
             const SizedBox(height: 15),
+
             DropdownButtonFormField<String>(
-              value: creneau,
+              initialValue: creneau,
               decoration: const InputDecoration(
                 labelText: 'Créneau horaire',
                 border: OutlineInputBorder(),
@@ -199,16 +256,21 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                 ),
               ],
               onChanged: (value) {
-                setState(() {
-                  creneau = value!;
-                });
+                if (value != null) {
+                  setState(() {
+                    creneau = value;
+                  });
+                }
               },
             ),
+
             const SizedBox(height: 15),
+
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               value: conditionsAcceptees,
-              controlAffinity: ListTileControlAffinity.leading,
+              controlAffinity:
+                  ListTileControlAffinity.leading,
               title: const Text(
                 'Je confirme avoir 18 ans ou plus et être en bonne santé.',
               ),
@@ -218,7 +280,9 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                 });
               },
             ),
+
             const SizedBox(height: 20),
+
             ElevatedButton(
               onPressed: confirmerRendezVous,
               style: ElevatedButton.styleFrom(
@@ -226,7 +290,9 @@ class _RendezVousScreenState extends State<RendezVousScreen> {
                 foregroundColor: Colors.white,
                 padding: const EdgeInsets.all(15),
               ),
-              child: const Text('Confirmer le rendez-vous'),
+              child: const Text(
+                'Confirmer le rendez-vous',
+              ),
             ),
           ],
         ),
