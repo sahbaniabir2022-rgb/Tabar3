@@ -15,50 +15,58 @@ class CentreCard extends StatelessWidget {
     required this.onTap,
   });
 
+  static const rouge = Color(0xFFB71C1C);
+
   @override
   Widget build(BuildContext context) {
-    const rouge = Color(0xFFE53935);
-
     final appState = context.watch<AppState>();
     final estFavori = appState.estFavori(centre);
 
-    return Card(
+    return Container(
       margin: const EdgeInsets.symmetric(
-        horizontal: 16,
+        horizontal: 18,
         vertical: 8,
       ),
-      elevation: 2,
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(18),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.045),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
+        borderRadius: BorderRadius.circular(20),
         child: Padding(
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.all(14),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Nom et icone du centre
               Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  // Image / Icon centre
                   Container(
-                    width: 52,
-                    height: 52,
+                    width: 75,
+                    height: 75,
                     decoration: BoxDecoration(
-                      color: const Color(0xFFFFE5E5),
-                      borderRadius: BorderRadius.circular(15),
+                      color: const Color(0xFFFFEEEE),
+                      borderRadius: BorderRadius.circular(16),
                     ),
                     child: const Icon(
-                      Icons.local_hospital,
+                      Icons.local_hospital_rounded,
                       color: rouge,
-                      size: 30,
+                      size: 38,
                     ),
                   ),
 
                   const SizedBox(width: 12),
 
+                  // Nom et adresse
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -68,18 +76,16 @@ class CentreCard extends StatelessWidget {
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
-                            fontSize: 16,
+                            fontSize: 15,
                             fontWeight: FontWeight.bold,
                             color: Color(0xFF292929),
                           ),
                         ),
-
-                        const SizedBox(height: 5),
-
+                        const SizedBox(height: 8),
                         Row(
                           children: [
                             const Icon(
-                              Icons.location_on,
+                              Icons.location_on_outlined,
                               size: 15,
                               color: rouge,
                             ),
@@ -90,7 +96,7 @@ class CentreCard extends StatelessWidget {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   color: Colors.grey,
                                 ),
                               ),
@@ -101,11 +107,9 @@ class CentreCard extends StatelessWidget {
                     ),
                   ),
 
-                  // Bouton favoris
+                  // Favoris
                   IconButton(
-                    tooltip: estFavori
-                        ? 'Retirer des favoris'
-                        : 'Ajouter aux favoris',
+                    visualDensity: VisualDensity.compact,
                     onPressed: () {
                       context.read<AppState>().toggleFavori(centre);
                     },
@@ -116,32 +120,26 @@ class CentreCard extends StatelessWidget {
                       color: estFavori ? rouge : Colors.grey,
                     ),
                   ),
-
-                  const Icon(
-                    Icons.arrow_forward_ios,
-                    size: 17,
-                    color: rouge,
-                  ),
                 ],
               ),
 
-              const SizedBox(height: 15),
+              const SizedBox(height: 14),
               const Divider(height: 1),
               const SizedBox(height: 12),
 
-              // Horaires
+              // Telephone
               Row(
                 children: [
                   const Icon(
-                    Icons.access_time,
-                    size: 18,
+                    Icons.phone_outlined,
+                    size: 17,
                     color: rouge,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      centre.horaires,
-                      style: const TextStyle(fontSize: 13),
+                      centre.telephone,
+                      style: const TextStyle(fontSize: 12),
                     ),
                   ),
                 ],
@@ -149,62 +147,91 @@ class CentreCard extends StatelessWidget {
 
               const SizedBox(height: 9),
 
-              // Telephone
+              // Horaires
               Row(
                 children: [
                   const Icon(
-                    Icons.phone,
-                    size: 18,
+                    Icons.access_time_rounded,
+                    size: 17,
                     color: rouge,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    centre.telephone,
-                    style: const TextStyle(fontSize: 13),
+                  Expanded(
+                    child: Text(
+                      centre.horaires,
+                      style: const TextStyle(fontSize: 12),
+                    ),
                   ),
                 ],
               ),
 
-              const SizedBox(height: 12),
-
-              // Groupes sanguins
               if (centre.groupesRecherches.isNotEmpty) ...[
+                const SizedBox(height: 13),
                 const Text(
                   'Groupes sanguins recherchés',
                   style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.bold,
-                    color: Color(0xFF555555),
+                    color: Color(0xFF444444),
                   ),
                 ),
-
                 const SizedBox(height: 8),
-
                 Wrap(
-                  spacing: 7,
-                  runSpacing: 7,
+                  spacing: 6,
+                  runSpacing: 6,
                   children: centre.groupesRecherches.map((groupe) {
                     return Container(
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 11,
-                        vertical: 6,
+                        horizontal: 10,
+                        vertical: 5,
                       ),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFFE5E5),
+                        color: const Color(0xFFFFEAEA),
                         borderRadius: BorderRadius.circular(20),
                       ),
                       child: Text(
                         groupe,
                         style: const TextStyle(
                           color: rouge,
-                          fontSize: 12,
                           fontWeight: FontWeight.bold,
+                          fontSize: 11,
                         ),
                       ),
                     );
                   }).toList(),
                 ),
               ],
+
+              const SizedBox(height: 14),
+
+              // Bouton details
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(vertical: 11),
+                decoration: BoxDecoration(
+                  color: rouge,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Voir les détails',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontSize: 13,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    SizedBox(width: 8),
+                    Icon(
+                      Icons.arrow_forward_rounded,
+                      color: Colors.white,
+                      size: 17,
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),

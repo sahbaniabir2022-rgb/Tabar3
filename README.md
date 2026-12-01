@@ -1,95 +1,146 @@
-# Tabar3 – Application de dons
+# Tabar3 – Application mobile de dons
 
 ## 1. Présentation du projet
 
-Tabar3 est une application mobile développée avec Flutter. Elle a pour objectif de faciliter les dons et de mettre en relation les donateurs avec les centres bénéficiaires.
+Tabar3 est une application mobile développée avec Flutter et Dart. Elle vise à faciliter la mise en relation entre les utilisateurs et les centres bénéficiaires de dons.
 
-L'application permet aux utilisateurs de consulter les centres, découvrir leurs informations et prendre des rendez-vous pour effectuer des dons.
+L'application permet de consulter les centres, rechercher et filtrer les informations, gérer les favoris et préparer des rendez-vous à travers une interface simple et intuitive.
 
 ## 2. Objectifs du projet
 
-- Faciliter le processus de don.
-- Mettre en relation les donateurs avec les centres bénéficiaires.
-- Simplifier la prise de rendez-vous.
-- Permettre le suivi des rendez-vous et des dons.
+- Faciliter la consultation des centres.
+- Simplifier la préparation des rendez-vous.
+- Permettre la recherche et le filtrage des centres.
+- Gérer les centres favoris.
+- Sauvegarder les données localement.
+- Intégrer une API REST pour récupérer les données des centres.
 
-## 3. Jalon J1 – Le squelette
+## 3. Fonctionnalités réalisées
 
-Le Jalon J1 consiste à mettre en place la structure générale de l'application, créer les interfaces principales et assurer la navigation entre les différents écrans.
+### EF1 – Interfaces de l'application
 
-### 3.1. Écrans de l'application
+L'application contient plusieurs écrans :
 
-L'application contient cinq écrans principaux :
+- **Accueil :** affichage des centres.
+- **Détail Centre :** informations sur un centre.
+- **Rendez-vous :** formulaire avec validation.
+- **Confirmation :** résultat du rendez-vous.
+- **Historique :** consultation des rendez-vous.
+- **Favoris :** affichage des centres favoris.
+- **Données API :** affichage des centres récupérés depuis une API REST.
 
-- **Accueil :** affichage de la liste des centres bénéficiaires.
-- **Détail Centre :** affichage des informations détaillées d'un centre.
-- **Rendez-vous :** formulaire permettant de préparer un rendez-vous.
-- **Confirmation :** affichage de la confirmation du rendez-vous.
-- **Historique :** consultation de l'historique des rendez-vous.
+### EF2 – Navigation et transmission des données
 
-### 3.2. Navigation entre les écrans
+Navigation entre les écrans avec transmission des informations du centre sélectionné.
 
-Le parcours principal de navigation est le suivant :
+### EF3 – Formulaire avec validation
 
-**Accueil → Détail Centre → Rendez-vous → Confirmation → Historique**
+Un formulaire permet de saisir les informations nécessaires à la préparation d'un rendez-vous.
 
-### 3.3. Structure du projet
+### EF4 – Retour de résultat
 
-Le projet est organisé en plusieurs dossiers :
+Le résultat de la confirmation est transmis à l'écran précédent grâce à Navigator.
 
-- `lib/models/` : contient les modèles de données.
-- `lib/data/` : contient les données fictives utilisées dans l'application.
-- `lib/screens/` : contient les différents écrans de l'application.
-- `lib/screenshots/` : contient les captures d'écran des interfaces.
+### EF5 – Gestion d'état avec Provider
 
-### 3.4. Technologies utilisées
+Provider permet de partager et gérer les centres favoris et les rendez-vous entre plusieurs écrans.
 
-- **Flutter :** développement de l'application mobile.
-- **Dart :** langage de programmation.
-- **Material Design :** conception des interfaces graphiques.
-- **Git :** gestion des versions du projet.
-- **GitHub :** hébergement du code source.
+### EF6 – Intégration d'une API REST
 
-### 3.5. Données utilisées
+L'application utilise le package HTTP pour récupérer les données JSON depuis GitHub.
 
-Pour le Jalon J1, les données utilisées sont fictives et définies localement dans le projet. Elles permettent de présenter le fonctionnement général de l'application avant l'intégration d'une base de données réelle.
+FutureBuilder permet de gérer :
+- L'état de chargement.
+- Les erreurs.
+- L'affichage des données reçues.
 
-### 3.6. Répartition du travail
+### EF7 – Persistance locale
 
-Projet réalisé individuellement.
+SharedPreferences permet de sauvegarder les favoris et les rendez-vous localement.
 
-## 4. Captures d'écran de l'application
+### EF8 – Recherche et filtrage
 
-### 4.1. Écran Accueil
+L'utilisateur peut rechercher un centre et filtrer les résultats selon le gouvernorat.
 
+## 4. Technologies utilisées
+
+- Flutter
+- Dart
+- Material Design 3
+- Provider
+- SharedPreferences
+- HTTP
+- REST API
+- JSON
+- Git et GitHub
+
+## 5. Structure du projet
+
+```text
+lib/
+├── data/
+├── models/
+├── providers/
+├── screens/
+├── services/
+├── widgets/
+├── screenshots/
+├── centres.json
+└── main.dart
+```
+
+- `models/` : modèles des données.
+- `data/` : données locales.
+- `providers/` : gestion de l'état partagé.
+- `screens/` : interfaces de l'application.
+- `services/` : communication avec l'API.
+- `widgets/` : composants réutilisables.
+- `screenshots/` : captures d'écran.
+- `centres.json` : données JSON des centres.
+
+## 6. Captures d'écran
+
+### Accueil
 ![Accueil](lib/screenshots/accueil.png)
 
-### 4.2. Écran Détail Centre
-
+### Détail Centre
 ![Détail Centre](lib/screenshots/detail_centre.png)
 
-### 4.3. Écran Rendez-vous
-
+### Rendez-vous
 ![Rendez-vous](lib/screenshots/rendezvous.png)
 
-### 4.4. Écran Confirmation
-
+### Confirmation
 ![Confirmation](lib/screenshots/confirmation.png)
 
-### 4.5. Écran Historique
-
+### Historique
 ![Historique](lib/screenshots/historique.png)
 
-## 5. État d'avancement
+## 7. Installation et exécution
 
-Le Jalon J1 a pour objectif de réaliser le squelette de l'application Tabar3, de préparer les différents écrans et de mettre en place la navigation entre les interfaces.
+1. Cloner le dépôt GitHub.
+2. Ouvrir le projet dans VS Code ou Android Studio.
+3. Exécuter :
 
-Les prochaines étapes permettront d'améliorer les fonctionnalités et d'intégrer progressivement les données réelles.
+```bash
+flutter pub get
+```
 
----
+4. Lancer l'application :
 
-**Projet : Tabar3**
+```bash
+flutter run
+```
 
-**Jalon : J1 – Le squelette**
+## 8. Données et API
 
-**Technologie principale : Flutter**
+Les données des centres sont stockées dans un fichier JSON hébergé sur GitHub et récupérées à travers une requête HTTP.
+
+Les informations affichées constituent des données de démonstration et doivent être vérifiées auprès de sources officielles avant toute utilisation réelle.
+
+## 9. Réalisation du projet
+
+Projet réalisé individuellement dans le cadre de l'atelier de développement mobile multiplateforme.
+
+## 10. État d'avancement
+
+Les principales fonctionnalités demandées ont été intégrées :
