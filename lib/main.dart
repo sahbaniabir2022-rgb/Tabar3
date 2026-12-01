@@ -1,8 +1,9 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/app_state.dart';
-import 'screens/accueil_screen.dart';
+import 'screens/splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -30,7 +31,7 @@ class Tabarra3App extends StatelessWidget {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'Tabarra3',
+      title: 'Tabar3',
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: scheme,
@@ -40,7 +41,7 @@ class Tabarra3App extends StatelessWidget {
           foregroundColor: scheme.onPrimary,
         ),
       ),
-      home: const AccueilScreen(),
+      home: const SplashScreen(),
     );
   }
 }

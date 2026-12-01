@@ -3,6 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../providers/app_state.dart';
+import 'favoris_screen.dart';
+import 'historique_screen.dart';
+import 'apropos_screen.dart';
 
 class ProfilScreen extends StatelessWidget {
   const ProfilScreen({super.key});
@@ -14,95 +17,165 @@ class ProfilScreen extends StatelessWidget {
     final state = context.watch<AppState>();
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF8F8F8),
+      backgroundColor: const Color(0xFFFFF8F8),
       appBar: AppBar(
         title: const Text(
-          'Mon profil',
+          'Mon Profil',
           style: TextStyle(fontWeight: FontWeight.bold),
         ),
-        backgroundColor: Colors.white,
         centerTitle: true,
+        backgroundColor: Colors.white,
+        foregroundColor: Colors.black,
+        elevation: 0,
       ),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(20),
         child: Column(
           children: [
-            const SizedBox(height: 20),
-
-            CircleAvatar(
-              radius: 55,
-              backgroundColor: rouge.withValues(alpha: 0.10),
-              child: const Icon(
-                Icons.person,
-                size: 65,
-                color: rouge,
-              ),
-            ),
-
-            const SizedBox(height: 15),
-
-            const Text(
-              'Utilisateur Tabar3',
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-
-            const Text(
-              'Bienvenue dans votre espace',
-              style: TextStyle(color: Colors.grey),
-            ),
-
-            const SizedBox(height: 30),
-
-            _statCard(
-              icon: Icons.favorite,
-              title: 'Centres favoris',
-              value: state.favoris.length.toString(),
-            ),
-
-            const SizedBox(height: 15),
-
-            _statCard(
-              icon: Icons.calendar_month,
-              title: 'Rendez-vous enregistrés',
-              value: state.rendezVous.length.toString(),
-            ),
-
-            const SizedBox(height: 30),
-
             Container(
               width: double.infinity,
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(18),
+              padding: const EdgeInsets.symmetric(vertical: 25),
+              decoration: const BoxDecoration(
+                gradient: LinearGradient(
+                  colors: [Color(0xFFFFE5E5), Colors.white],
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                ),
               ),
-              child: const Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
+              child: Column(
                 children: [
-                  Text(
-                    'À propos de Tabar3',
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: rouge, width: 2),
+                    ),
+                    child: const CircleAvatar(
+                      radius: 48,
+                      backgroundImage: AssetImage(
+                        'assets/images/profil.png',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'Utilisateur Tabar3',
                     style: TextStyle(
-                      fontSize: 18,
+                      fontSize: 19,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  SizedBox(height: 10),
-                  Text(
-                    'Tabar3 est une application mobile '
-                    'qui facilite la découverte des centres '
-                    'de don de sang et la gestion des rendez-vous.',
-                    style: TextStyle(
-                      color: Colors.black54,
-                      height: 1.5,
-                    ),
+                  const Text(
+                    'Bienvenue dans votre espace',
+                    style: TextStyle(color: Colors.black54),
                   ),
-                  SizedBox(height: 15),
-                  Text(
-                    'Version 1.0.0',
-                    style: TextStyle(color: Colors.grey),
+                ],
+              ),
+            ),
+
+            Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(
+                children: [
+                  _menuItem(
+                    icon: Icons.favorite,
+                    title: 'Mes favoris',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const FavorisScreen(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  _menuItem(
+                    icon: Icons.history,
+                    title: 'Mon historique',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const HistoriqueScreen(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  _menuItem(
+                    icon: Icons.bar_chart,
+                    title: 'Mes statistiques',
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (_) => AlertDialog(
+                          title: const Text('Mes statistiques'),
+                          content: Text(
+                            'Centres favoris : ${state.favoris.length}\n'
+                            'Rendez-vous : ${state.rendezVous.length}',
+                          ),
+                          actions: [
+                            TextButton(
+                              onPressed: () => Navigator.pop(context),
+                              child: const Text('Fermer'),
+                            ),
+                          ],
+                        ),
+                      );
+                    },
+                  ),
+
+                  _menuItem(
+                    icon: Icons.info,
+                    title: 'À propos de Tabar3',
+                    onTap: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const AproposScreen(),
+                        ),
+                      );
+                    },
+                  ),
+
+                  _menuItem(
+                    icon: Icons.volunteer_activism,
+                    title: 'Participer à Tabar3',
+                    onTap: () {
+                      _message(context, 'Merci pour votre intérêt !');
+                    },
+                  ),
+
+                  _menuItem(
+                    icon: Icons.mail_outline,
+                    title: 'Nous contacter',
+                    onTap: () {
+                      _message(context, 'Contact : tabar3@example.com');
+                    },
+                  ),
+
+                  const SizedBox(height: 25),
+
+                  SizedBox(
+                    width: double.infinity,
+                    child: ElevatedButton.icon(
+                      onPressed: () {
+                        _message(
+                          context,
+                          'La déconnexion sera disponible avec le système de compte.',
+                        );
+                      },
+                      icon: const Icon(Icons.logout),
+                      label: const Text('Se déconnecter'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: rouge,
+                        foregroundColor: Colors.white,
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(15),
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
@@ -113,41 +186,35 @@ class ProfilScreen extends StatelessWidget {
     );
   }
 
-  Widget _statCard({
+  Widget _menuItem({
     required IconData icon,
     required String title,
-    required String value,
+    required VoidCallback onTap,
   }) {
     return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(18),
+      margin: const EdgeInsets.only(bottom: 10),
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(18),
+        borderRadius: BorderRadius.circular(14),
       ),
-      child: Row(
-        children: [
-          Icon(icon, color: rouge, size: 30),
-          const SizedBox(width: 15),
-          Expanded(
-            child: Text(
-              title,
-              style: const TextStyle(
-                fontWeight: FontWeight.w600,
-                fontSize: 15,
-              ),
-            ),
-          ),
-          Text(
-            value,
-            style: const TextStyle(
-              color: rouge,
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ],
+      child: ListTile(
+        leading: Icon(icon, color: rouge),
+        title: Text(
+          title,
+          style: const TextStyle(fontWeight: FontWeight.w600),
+        ),
+        trailing: const Icon(
+          Icons.chevron_right,
+          color: Colors.grey,
+        ),
+        onTap: onTap,
       ),
+    );
+  }
+
+  void _message(BuildContext context, String message) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(message)),
     );
   }
 }
