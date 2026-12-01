@@ -9,6 +9,7 @@ import 'detail_centre_screen.dart';
 import 'historique_screen.dart';
 import 'favoris_screen.dart';
 import 'api_screen.dart';
+import 'profil_screen.dart';
 
 class AccueilScreen extends StatefulWidget {
   const AccueilScreen({super.key});
@@ -118,6 +119,11 @@ class _AccueilScreenState extends State<AccueilScreen> {
             icon: const Icon(Icons.history, color: rouge),
             tooltip: 'Historique',
           ),
+          IconButton(
+            onPressed: () => ouvrirPage(const ProfilScreen()),
+            icon: const Icon(Icons.person_outline, color: rouge),
+            tooltip: 'Profil',
+          ),
           const SizedBox(width: 8),
         ],
       ),
@@ -131,14 +137,17 @@ class _AccueilScreenState extends State<AccueilScreen> {
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFFB71C1C), Color(0xFFE53935)],
+                colors: [
+                  Color(0xFFB71C1C),
+                  Color(0xFFE53935),
+                ],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(24),
               boxShadow: [
                 BoxShadow(
-                  color: rouge.withOpacity(0.20),
+                  color: rouge.withValues(alpha: 0.20),
                   blurRadius: 15,
                   offset: const Offset(0, 7),
                 ),
@@ -186,7 +195,7 @@ class _AccueilScreenState extends State<AccueilScreen> {
                   width: 85,
                   height: 105,
                   decoration: BoxDecoration(
-                    color: Colors.white.withOpacity(0.15),
+                    color: Colors.white.withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: const Icon(
@@ -226,7 +235,10 @@ class _AccueilScreenState extends State<AccueilScreen> {
               },
               decoration: InputDecoration(
                 hintText: 'Rechercher un centre...',
-                prefixIcon: const Icon(Icons.search, color: rouge),
+                prefixIcon: const Icon(
+                  Icons.search,
+                  color: rouge,
+                ),
                 suffixIcon: recherche.isNotEmpty
                     ? IconButton(
                         onPressed: () {
@@ -238,7 +250,8 @@ class _AccueilScreenState extends State<AccueilScreen> {
                     : null,
                 filled: true,
                 fillColor: Colors.white,
-                contentPadding: const EdgeInsets.symmetric(vertical: 16),
+                contentPadding:
+                    const EdgeInsets.symmetric(vertical: 16),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(16),
                   borderSide: BorderSide.none,
@@ -330,7 +343,11 @@ class _AccueilScreenState extends State<AccueilScreen> {
               padding: EdgeInsets.all(35),
               child: Column(
                 children: [
-                  Icon(Icons.search_off, size: 50, color: Colors.grey),
+                  Icon(
+                    Icons.search_off,
+                    size: 50,
+                    color: Colors.grey,
+                  ),
                   SizedBox(height: 10),
                   Text('Aucun centre trouvé'),
                 ],
